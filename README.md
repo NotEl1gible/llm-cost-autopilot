@@ -9,8 +9,8 @@ serves a semantic cache, and validates its own routing decisions.
 > This project treats AI as a **business problem**: spend the least you can while
 > keeping quality above a floor — and measure both sides of that trade-off.
 
+[![ci](https://github.com/NotEl1gible/llm-cost-autopilot/actions/workflows/ci.yml/badge.svg)](https://github.com/NotEl1gible/llm-cost-autopilot/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
-![tests](https://img.shields.io/badge/tests-11%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ---
@@ -87,6 +87,19 @@ cache:            18 hits / 18  (100%),  $0.005850 saved by cache
 `tier match 15/18` and `under-provision 3` are **honest** — the heuristic
 classifier v0 misroutes a few borderline cases. That gap is exactly what the
 validation loop exists to catch and tune (not something to overfit away).
+
+### With real models
+
+A proof-style request routes to a mid-tier model — a real answer, still ~40%
+cheaper than sending it to Opus:
+
+```text
+$ python autopilot.py route --provider anthropic "Prove that sqrt(2) is irrational, step by step."
+tier=mid (score 0.569) -> claude-sonnet-4-6  cost $0.007758 (opus $0.012930)
+# Proof that √2 is Irrational
+## Setup
+We use proof by contradiction. Assume, contrary to what we want to prove, that √2 is rational...
+```
 
 ---
 
