@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sqlite3
+import sys
 import time
 import unicodedata
 from pathlib import Path
@@ -421,6 +422,10 @@ def cmd_validate(args, cfg):
 
 
 def main():
+    try:                                   # unicode-safe stdout on Windows consoles
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     ap = argparse.ArgumentParser(description="LLM Cost Autopilot")
     ap.add_argument("command", choices=["demo", "route", "validate"])
     ap.add_argument("prompt", nargs="?")
