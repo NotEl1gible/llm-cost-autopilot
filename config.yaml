@@ -1,0 +1,40 @@
+config_version: 1
+
+# Model registry: one (or more) model per tier, with $ / 1M tokens.
+# The router picks the cheapest model whose tier is >= the required tier.
+models:
+  - name: claude-haiku-4-5
+    provider: anthropic
+    tier: cheap
+    price_in: 1.0
+    price_out: 5.0
+  - name: claude-sonnet-4-6
+    provider: anthropic
+    tier: mid
+    price_in: 3.0
+    price_out: 15.0
+  - name: claude-opus-4-8
+    provider: anthropic
+    tier: expensive
+    price_in: 5.0
+    price_out: 25.0
+
+# Tiers ordered low -> high cost/capability.
+tiers: [cheap, mid, expensive]
+
+# Complexity score (0..1) -> tier boundaries.
+router:
+  cheap_max: 0.34
+  mid_max: 0.67
+
+# Semantic cache (used from build step 3).
+cache:
+  similarity_threshold: 0.85
+  ttl_seconds: 86400
+  max_size: 1000
+
+# Sampled validation loop (build step 5).
+validator:
+  sample_rate: 0.08
+  quality_floor: 3        # LLM-judge score 1..5
+  judge_model: claude-opus-4-8

@@ -1,0 +1,18 @@
+{"id": "c1", "expected_tier": "cheap", "messages": [{"role": "user", "content": "What is the capital of France?"}]}
+{"id": "c2", "expected_tier": "cheap", "messages": [{"role": "user", "content": "Translate 'good morning' into Spanish."}]}
+{"id": "c3", "expected_tier": "cheap", "messages": [{"role": "user", "content": "What is 17 + 25?"}]}
+{"id": "c4", "expected_tier": "cheap", "messages": [{"role": "user", "content": "Is the sky blue? Answer yes or no."}]}
+{"id": "c5", "expected_tier": "cheap", "messages": [{"role": "user", "content": "Define the word 'ephemeral' in one sentence."}]}
+{"id": "c6", "expected_tier": "cheap", "messages": [{"role": "user", "content": "Convert 10 kilometers to miles."}]}
+{"id": "m1", "expected_tier": "mid", "messages": [{"role": "user", "content": "Summarize the following in two sentences: Photosynthesis is the process by which green plants use sunlight to synthesize food from carbon dioxide and water, releasing oxygen as a byproduct."}]}
+{"id": "m2", "expected_tier": "mid", "messages": [{"role": "user", "content": "Write a short polite email declining a meeting invitation for next Tuesday."}]}
+{"id": "m3", "expected_tier": "mid", "messages": [{"role": "user", "content": "Explain how a hash map works to a junior developer."}]}
+{"id": "m4", "expected_tier": "mid", "messages": [{"role": "user", "content": "Given a table of orders with date and amount, describe how you would compute monthly revenue."}]}
+{"id": "m5", "expected_tier": "mid", "messages": [{"role": "user", "content": "Write a product description for a stainless steel insulated water bottle."}]}
+{"id": "m6", "expected_tier": "mid", "messages": [{"role": "user", "content": "Compare TCP and UDP in a few sentences."}]}
+{"id": "e1", "expected_tier": "expensive", "messages": [{"role": "user", "content": "Design a rate limiter for a distributed API gateway and discuss the trade-offs between the token bucket and sliding window algorithms."}]}
+{"id": "e2", "expected_tier": "expensive", "messages": [{"role": "user", "content": "Debug and fix this Python function, then explain the root cause: def fib(n): return fib(n-1) + fib(n-2)"}]}
+{"id": "e3", "expected_tier": "expensive", "messages": [{"role": "user", "content": "Prove that the square root of 2 is irrational, step by step."}]}
+{"id": "e4", "expected_tier": "expensive", "messages": [{"role": "user", "content": "Refactor this O(n^2) deduplication code to O(n) and explain the complexity improvement: for i in items: for j in items: if i==j ..."}]}
+{"id": "e5", "expected_tier": "expensive", "messages": [{"role": "user", "content": "Analyze the trade-offs of a microservices architecture versus a monolith for a 5-person startup and give a concrete recommendation with reasoning."}]}
+{"id": "e6", "expected_tier": "expensive", "messages": [{"role": "user", "content": "Derive the time complexity of merge sort and explain why it is asymptotically optimal for comparison-based sorting."}]}

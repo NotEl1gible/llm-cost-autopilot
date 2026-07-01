@@ -1,0 +1,7 @@
+pyyaml>=6.0
+numpy>=1.24
+anthropic>=0.40
+fastapi>=0.110
+uvicorn>=0.29
+# optional: real semantic embeddings for the cache (offline default is the lexical mock)
+# fastembed>=0.3
